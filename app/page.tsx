@@ -1,116 +1,81 @@
-// Landing page structure: Navbar > Hero > Features > Pricing > FAQ > Footer
-// All text is placeholder content. Replace it with your own.
+// Route: /practice  (made-up brand "Orchardly", for practice only)
 
-const features = [
-  { title: "Client records", text: "Keep every client's details in one place." },
-  { title: "Deadline tracking", text: "See what is due this week at a glance." },
-  { title: "Billing", text: "Turn tracked hours into invoices." },
+// All animations are plain CSS, so no extra library is needed
+const css = `
+@keyframes rise { from { opacity: 0; transform: translateY(30px) } to { opacity: 1; transform: none } }
+@keyframes float { 50% { transform: translateY(-14px) } }
+@keyframes slide { to { transform: translateX(-50%) } }
+@keyframes glow { 50% { transform: scale(1.25); opacity: .5 } }
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .8s ease-out both }
+  .float { animation: float 5s ease-in-out infinite }
+  .slide { animation: slide 20s linear infinite }
+  .glow { animation: glow 7s ease-in-out infinite }
+}`;
+
+const tools = ["Orders", "Stock", "Payments", "Delivery", "Reports", "Reminders"];
+const cards = [["12", "New orders"], ["3", "Low stock"], ["5", "Unpaid bills"]];
+const stories = [
+  ["2 days saved", "every week on order follow-ups"],
+  ["Zero missed", "deliveries in the festive rush"],
+  ["One screen", "for orders, stock and payments"],
 ];
 
-const plans = [
-  { name: "Starter", price: "₹499", note: "For one person" },
-  { name: "Team", price: "₹1,499", note: "For up to 10 people" },
-];
-
-const faqs = [
-  { q: "Is there a free trial?", a: "Yes, for 14 days." },
-  { q: "Can I cancel any time?", a: "Yes, from your account settings." },
-];
-
-function Navbar() {
+export default function PracticePage() {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-slate-200">
-      <strong className="text-xl">YourBrand</strong>
-      <nav className="flex gap-6 text-sm">
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-    </header>
-  );
-}
+    <main className="min-h-screen overflow-hidden bg-white text-indigo-950">
+      <style>{css}</style>
 
-function Hero() {
-  return (
-    <section className="bg-teal-950 text-white px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <h1 className="text-4xl md:text-6xl font-bold max-w-3xl">
-          Run your whole office from one screen
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-teal-100">
-          Clients, deadlines and billing together, so nothing gets missed.
-        </p>
-        <a href="#pricing" className="inline-block mt-8 rounded-md bg-amber-300 px-6 py-3 font-semibold text-teal-950">
-          See pricing
-        </a>
-      </div>
-    </section>
-  );
-}
+      <section className="relative px-6 py-24 text-center">
+        {/* Soft moving background blobs */}
+        <div className="glow absolute -left-20 top-0 h-80 w-80 rounded-full bg-purple-300/50 blur-3xl" />
+        <div className="glow absolute -right-20 top-40 h-80 w-80 rounded-full bg-indigo-300/50 blur-3xl" />
 
-function Features() {
-  return (
-    <section id="features" className="px-6 py-20">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="text-3xl font-bold">What you can do</h2>
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {features.map((f) => (
-            <div key={f.title} className="border-t-2 border-teal-900 pt-4">
-              <h3 className="text-lg font-semibold">{f.title}</h3>
-              <p className="mt-2 text-slate-600">{f.text}</p>
-            </div>
+        <div className="relative">
+          <h1 className="rise mx-auto max-w-3xl text-4xl md:text-6xl font-bold">
+            Every order, from first message to{" "}
+            <span className="bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">final payment</span>
+          </h1>
+          <p className="rise mx-auto mt-6 max-w-xl text-slate-600" style={{ animationDelay: ".2s" }}>
+            A simple workspace for small shops to track orders, stock and money.
+          </p>
+          <button className="rise mt-8 rounded-full bg-purple-700 px-8 py-3 font-semibold text-white shadow-lg shadow-purple-300 transition hover:scale-105" style={{ animationDelay: ".4s" }}>
+            Book a demo
+          </button>
+
+          <div className="mx-auto mt-16 grid max-w-3xl gap-5 md:grid-cols-3">
+            {cards.map(([num, label], i) => (
+              <div key={label} className="float rounded-2xl border border-purple-100 bg-white/80 p-6 shadow-xl backdrop-blur" style={{ animationDelay: `${i * 0.8}s` }}>
+                <p className="text-4xl font-bold text-purple-700">{num}</p>
+                <p className="mt-1 text-sm text-slate-500">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Endless scrolling strip: the list is repeated so the loop has no gap */}
+      <div className="border-y border-purple-100 py-5">
+        <div className="slide flex w-max">
+          {[...tools, ...tools, ...tools, ...tools].map((t, i) => (
+            <span key={i} className="px-10 text-xl font-semibold text-purple-300">{t}</span>
           ))}
         </div>
       </div>
-    </section>
-  );
-}
 
-function Pricing() {
-  return (
-    <section id="pricing" className="bg-slate-100 px-6 py-20">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="text-3xl font-bold">Pricing</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {plans.map((p) => (
-            <div key={p.name} className="rounded-lg bg-white p-8">
-              <h3 className="text-lg font-semibold">{p.name}</h3>
-              <p className="mt-2 text-4xl font-bold">{p.price}<span className="text-base font-normal"> / month</span></p>
-              <p className="mt-2 text-slate-600">{p.note}</p>
-            </div>
-          ))}
+      <section className="bg-slate-900 px-6 py-24 text-white">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-3xl font-bold">How shops use it</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {stories.map(([result, text]) => (
+              <div key={result} className="flex min-h-64 flex-col justify-end rounded-2xl bg-gradient-to-t from-slate-800 to-purple-900 p-6 transition duration-300 hover:-translate-y-3 hover:shadow-2xl hover:shadow-purple-600/40">
+                <p className="text-3xl font-bold">{result}</p>
+                <p className="mt-2 text-purple-100">{text}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Faq() {
-  return (
-    <section id="faq" className="mx-auto max-w-3xl px-6 py-20">
-      <h2 className="text-3xl font-bold">Questions</h2>
-      {faqs.map((item) => (
-        <details key={item.q} className="mt-6 border-b border-slate-200 pb-4">
-          <summary className="cursor-pointer font-semibold">{item.q}</summary>
-          <p className="mt-2 text-slate-600">{item.a}</p>
-        </details>
-      ))}
-    </section>
-  );
-}
-
-export default function Home() {
-  // Force a light background so the page looks the same in dark mode
-  return (
-    <main className="min-h-screen bg-white text-slate-900">
-      <Navbar />
-      <Hero />
-      <Features />
-      <Pricing />
-      <Faq />
-      <footer className="border-t border-slate-200 px-6 py-8 text-sm text-slate-500">
-        © 2026 YourBrand
-      </footer>
+      </section>
     </main>
   );
 }
