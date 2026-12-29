@@ -13,7 +13,7 @@ export default function Feature() {
 />
       <div>
         <p className={s.badge}>Workspace</p>
-        <h2 className={s.title}>Every client, on one screen.</h2>
+        <h2 className={s.title}>Every client, on one screens.</h2>
         <p className={s.text}>
           See deadlines, documents and messages together, so your team knows what to do next.
         </p>
