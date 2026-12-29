@@ -1,0 +1,18 @@
+.wrap { width: 100%; box-sizing: border-box; padding: 14px 16px; background: #fff; }
+.wrap a { text-decoration: none; }
+.nav { max-width: 1278px; margin: 0 auto; min-height: 63px; box-sizing: border-box;
+  padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  justify-content: space-between; background: #fff; border: 1px solid #cfe9e5;
+  border-radius: 16px; box-shadow: 0 8px 24px #14213d14; }
+.logo { font-size: 24px; font-weight: 700; color: #2b5f8a; }
+.links { display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; color: #2b5f8a; }
+.actions { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; }
+.login { color: #14213d; }
+.button { padding: 9px 15px; border-radius: 99px; background: #0f766e; color: #fff; font-weight: 700; }
+
+@media (max-width: 600px) {
+  .login { display: none; }
+  .links { order: 3; width: 100%; gap: 16px; }
+}
+.wrap { background: transparent; }
+.links a { color: inherit; }

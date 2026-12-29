@@ -1,0 +1,15 @@
+.section { max-width: 1232px; margin: 0 auto; padding: 90px 16px; display: grid;
+  grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; color: #2b5f8a; }
+.image { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 16px 50px #14213d1f; }
+.badge { display: inline-block; padding: 4px 13px; border: 1px solid #cfe9e5; border-radius: 99px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #0f766e; }
+.title { margin: 18px 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 700; color: #14213d; }
+.text { line-height: 1.65; }
+.list { margin: 24px 0 32px; line-height: 2.2; }
+.button { display: inline-block; padding: 13px 28px; border-radius: 99px; background: #0f766e;
+  color: #fff; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .section { grid-template-columns: 1fr; gap: 36px; }
+}
+.image { max-width: 340px; justify-self: center; border-radius: 0; box-shadow: none; }
