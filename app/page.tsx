@@ -50,15 +50,17 @@ function Hero() {
 
 function Features() {
   return (
-    <section id="features" className="mx-auto max-w-5xl px-6 py-20">
-      <h2 className="text-3xl font-bold">What you can do</h2>
-      <div className="mt-10 grid gap-8 md:grid-cols-3">
-        {features.map((f) => (
-          <div key={f.title} className="border-t-2 border-teal-900 pt-4">
-            <h3 className="text-lg font-semibold">{f.title}</h3>
-            <p className="mt-2 text-slate-600">{f.text}</p>
-          </div>
-        ))}
+    <section id="features" className="px-6 py-20">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="text-3xl font-bold">What you can do</h2>
+        <div className="mt-10 grid gap-8 md:grid-cols-3">
+          {features.map((f) => (
+            <div key={f.title} className="border-t-2 border-teal-900 pt-4">
+              <h3 className="text-lg font-semibold">{f.title}</h3>
+              <p className="mt-2 text-slate-600">{f.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
